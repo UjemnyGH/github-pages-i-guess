@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Praktyczna ściąga z powłoki Bash: nawigacja, pliki, tekst, przekierowania, uprawnienia i skrypty.">
+  <title>Bash & terminal | Student IT Knowledge Base</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="../index.html">
+        STUDENT
+        <span>/</span>
+        IT
+      </a>
+      <span class="topbar-label">KNOWLEDGE BASE · 2026</span>
+    </div>
+    
+    <div class="hero">
+      <p class="eyebrow">ŚCIĄGA TECHNICZNA / STUDENT IT</p>
+      <h1>Bash & terminal</h1>
+      <p class="lead">Praktyczna ściąga z powłoki Bash: nawigacja, pliki, tekst, przekierowania, uprawnienia i skrypty.</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      <a href="../index.html">Start</a>
+      <a href="bash.html">Bash</a>
+      <a href="git.html">Git</a>
+      <a href="dotnet-cli.html">.NET CLI</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="section">
+      <p class="eyebrow">01 / PODSTAWY</p>
+      <h2>Poruszanie się po systemie plików</h2>
+      <p class="section-intro">Bash to powłoka tekstowa. Polecenia wpisujesz w terminalu, a ich wyniki możesz przekazywać kolejnym programom.</p>
+      <div class="callout">
+        <strong>Ważne:</strong> znak <code>~</code> oznacza katalog domowy, <code>.</code> bieżący katalog, a <code>..</code> katalog nadrzędny. Ścieżka zaczynająca się od <code>/</code> jest ścieżką absolutną.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Polecenie</th>
+              <th>Przykład</th>
+              <th>Opis</th>
+            </tr>
+          </thead>  
+          <tbody>
+            <tr>
+              <td><code>pwd</code></td>
+              <td><code>pwd</code></td>
+              <td>Wyświetla pełną ścieżkę bieżącego katalogu.</td>
+            </tr>
+            <tr>
+              <td><code>ls</code></td>            
+              <td><code>ls -lah</code></td>
+              <td>Wyświetla zawartość katalogu. <code>-l</code> szczegóły, <code>-a</code> pliki ukryte, <code>-h</code> czytelne rozmiary.</td>
+            </tr>
+            <tr>
+              <td><code>cd</code></td>
+              <td><code>cd ~/Projects</code></td>
+              <td>Zmienia bieżący katalog.</td>
+            </tr>
+            <tr>
+              <td><code>mkdir</code></td>
+              <td><code>mkdir -p src/tests</code></td>
+              <td>Tworzy katalogi. <code>-p</code> tworzy również brakujące katalogi nadrzędne.</td>
+            </tr>
+            <tr>
+              <td><code>tree</code></td>            
+              <td><code>tree -L 2</code></td>
+              <td>Pokazuje drzewo katalogów (wymaga zainstalowanego programu tree).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">02 / PLIKI I KATALOGI</p>
+      <h2>Tworzenie, kopiowanie i usuwanie</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Polecenie</th>
+              <th>Przykład</th>
+              <th>Opis</th>
+            </tr>
+          </thead>
+          <tbody>   
+              <tr>
+                <td><code>touch</code></td>
+                <td><code>touch main.c</code></td>
+                <td>Tworzy pusty plik albo aktualizuje jego znacznik czasu.</td>
+              </tr>    
+              <tr>
+                <td><code>cp</code></td>
+                <td><code>cp config.ini config.bak</code></td>
+                <td>Kopiuje plik. Opcja <code>-r</code> kopiuje katalogi rekurencyjnie.</td>
+              </tr>  
+              <tr>
+                <td><code>mv</code></td>
+                <td><code>mv old.c src/new.c</code></td>
+                <td>Przenosi lub zmienia nazwę pliku.</td>
+              </tr>  
+              <tr>
+                <td><code>rm</code></td>
+                <td><code>rm file.txt</code></td>
+                <td>Usuwa plik. <code>rm -r katalog</code> usuwa katalog wraz z zawartością.</td>
+              </tr>  
+              <tr>
+                <td><code>rmdir</code></td>
+                <td><code>rmdir empty-dir</code></td>
+                <td>Usuwa pusty katalog.</td>
+              </tr>  
+              <tr>
+                <td><code>file</code></td>
+                <td><code>file program</code></td>
+                <td>Rozpoznaje typ pliku na podstawie zawartości.</td>
+              </tr>            
+              <tr>
+                <td><code>stat</code></td>
+                <td><code>stat main.c</code></td>
+                <td>Pokazuje metadane pliku, m.in. rozmiar i znaczniki czasu.</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <strong>Uwaga na rm</strong>
+        <p>
+          Usunięcie przez <code>rm</code> zwykle nie trafia do kosza. Przed użyciem <code>rm -r</code> sprawdź <code>pwd</code> oraz dokładną ścieżkę. Nie uruchamiaj nieznanych poleceń z <code>sudo</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">03 / ODCZYT I WYSZUKIWANIE</p><h2>Praca z tekstem</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Polecenie</th>
+              <th>Przykład</th>
+              <th>Opis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>cat</code></td>
+              <td><code>cat README.md</code></td>
+              <td>Wypisuje zawartość pliku.</td>
+            </tr>
+            <tr>
+              <td><code>less</code></td>
+              <td><code>less large.log</code></td>
+              <td>Przegląda długi plik strona po stronie. Wyjście: <code>q</code>.</td>
+            </tr>
+            <tr>
+              <td><code>head</code></td>
+              <td><code>head -n 20 log.txt</code></td>
+              <td>Wyświetla pierwsze linie pliku.</td>
+            </tr>
+            <tr>
+              <td><code>tail</code></td>
+              <td><code>tail -f app.log</code></td>
+              <td>Wyświetla końcowe linie; <code>-f</code> śledzi dopisywane dane.</td>
+            </tr>
+            <tr>
+              <td><code>grep</code></td>
+              <td><code>grep -in "error" app.log</code></td>
+              <td>Wyszukuje tekst. <code>-i</code> ignoruje wielkość liter, <code>-n</code> pokazuje numery linii.</td>
+            </tr>
+            <tr>
+              <td><code>find</code></td>
+              <td><code>find . -name "*.c"</code></td>
+              <td>Wyszukuje pliki według kryteriów.</td>
+            </tr>
+            <tr>
+              <td><code>wc</code></td>
+              <td><code>wc -l main.c</code></td>
+              <td>Liczy linie, słowa i bajty.</td>
+            </tr>
+            <tr>
+              <td><code>sort</code></td>
+              <td><code>sort names.txt</code></td>
+              <td>Sortuje linie tekstu.</td>
+            </tr>
+            <tr>
+              <td><code>uniq</code></td>
+              <td><code>sort names.txt | uniq</code></td>
+              <td>Usuwa sąsiadujące powtórzenia (często poprzedź sortowaniem).</td>
+            </tr> 
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section">
+      <p class="eyebrow">04 / PRZEKIEROWANIA</p><h2>Łączenie poleceń</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Przykład</th>
+              <th>Znaczenie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>|</code></td>
+              <td><code>cat app.log | grep error</code></td>
+              <td>Przekazuje stdout jednego polecenia na stdin kolejnego.</td>
+            </tr>
+            <tr>
+              <td><code>&gt;</code></td>
+              <td><code>echo hello &gt; out.txt</code></td>
+              <td>Zapisuje stdout do pliku, nadpisując jego zawartość.</td>
+            </tr>
+            <tr>
+              <td><code>&gt;&gt;</code></td>
+              <td><code>echo next &gt;&gt; out.txt</code></td>
+              <td>Dopisuje stdout na końcu pliku.</td>
+            </tr>
+            <tr>
+              <td><code>2&gt;</code></td>
+              <td><code>command 2&gt; errors.txt</code></td>
+              <td>Przekierowuje stderr.</td>
+            </tr>
+            <tr>
+              <td><code>&amp;&gt;</code></td>
+              <td><code>command &amp;&gt; output.txt</code></td>
+              <td>Przekierowuje stdout i stderr do jednego pliku (Bash).</td>
+            </tr>
+            <tr>
+              <td><code>&amp;&amp;</code></td>
+              <td><code>make &amp;&amp; ./program</code></td>
+              <td>Wykonuje drugie polecenie tylko po sukcesie pierwszego.</td>
+            </tr>
+            <tr>
+              <td><code>||</code></td>
+              <td><code>test -f file || echo "Brak"</code></td>
+              <td>Wykonuje drugie polecenie, gdy pierwsze zakończy się błędem.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre>
+        <code>
+          # Znajdź błędy w logu i zapisz wynik
+grep -in "error" app.log > errors.txt
+
+# Skompiluj program, a po sukcesie uruchom go
+gcc -Wall -Wextra main.c -o program && ./program
+        </code>
+      </pre>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">05 / SYSTEM I UPRAWNIENIA</p><h2>Przydatne narzędzia</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Polecenie</th>
+              <th>Przykład</th>
+              <th>Opis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>clear</code></td>
+              <td><code>clear</code></td>
+              <td>Czyści widok terminala.</td>
+            </tr>
+            <tr>
+              <td><code>history</code></td>
+              <td><code>history | tail</code></td>
+              <td>Wyświetla historię poleceń.</td>
+            </tr>
+            <tr>
+              <td><code>whoami</code></td>
+              <td><code>whoami</code></td>
+              <td>Pokazuje nazwę bieżącego użytkownika.</td>
+            </tr>
+            <tr>
+              <td><code>man</code></td>
+              <td><code>man grep</code></td>
+              <td>Otwiera podręcznik polecenia.</td>
+            </tr>
+            <tr>
+              <td><code>chmod</code></td>
+              <td><code>chmod +x script.sh</code></td>
+              <td>Zmienia uprawnienia pliku, tutaj dodaje prawo wykonywania.</td>
+            </tr>
+            <tr>
+              <td><code>ps</code></td>
+              <td><code>ps aux</code></td>
+              <td>Pokazuje uruchomione procesy.</td>
+            </tr>
+            <tr>
+              <td><code>kill</code></td>
+              <td><code>kill PID</code></td>
+              <td>Wysyła sygnał do procesu. Domyślnie SIGTERM.</td>
+            </tr>
+            <tr>
+              <td><code>df</code></td>
+              <td><code>df -h</code></td>
+              <td>Pokazuje wolne miejsce na systemach plików.</td>
+            </tr>
+            <tr>
+              <td><code>du</code></td>
+              <td><code>du -sh *</code></td>
+              <td>Pokazuje wykorzystanie miejsca przez pliki i katalogi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section">
+      <p class="eyebrow">06 / SKRYPTY</p>
+      <h2>Prosty skrypt Bash</h2>
+      <p>Skrypt to plik tekstowy zawierający polecenia powłoki. Pierwsza linia może wskazywać interpreter przez shebang.</p>
+      <pre>
+        <code>
+          #!/usr/bin/env bash
+set -euo pipefail
+
+name="${1:-student}"
+printf 'Witaj, %s!\n' "$name"
+
+for file in *.txt; do
+  [[ -e "$file" ]] || continue
+  printf 'Znaleziono: %s\n' "$file"
+done    </code>
+      </pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Konstrukcja</th>
+              <th>Przykład</th>
+              <th>Znaczenie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>$1</code></td>
+              <td><code>./script.sh argument</code></td>
+              <td>Pierwszy argument pozycyjny.</td>
+            </tr>
+            <tr>
+              <td><code>$@</code></td>
+              <td><code>for arg in "$@"; do ...; done</code></td>
+              <td>Wszystkie argumenty, zachowując ich granice.</td>
+            </tr>
+            <tr>
+              <td><code>$?</code></td>
+              <td><code>echo $?</code></td>
+              <td>Kod zakończenia poprzedniego polecenia.</td>
+            </tr>
+            <tr>
+              <td><code>if</code></td>
+              <td><code>if [[ -f file ]]; then ...; fi</code></td>
+              <td>Warunkowe wykonanie.</td>
+            </tr>
+            <tr>
+              <td><code>for</code></td>
+              <td><code>for x in a b c; do ...; done</code></td>
+              <td>Pętla po elementach.</td>
+            </tr>
+            <tr>
+              <td><code>function</code></td>
+              <td><code>greet() { echo "Hi"; }</code></td>
+              <td>Definicja funkcji.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Uruchomienie: <code>chmod +x script.sh</code>, następnie <code>./script.sh Ada</code>. Możesz też uruchomić skrypt przez <code>bash script.sh Ada</code>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">DALEJ</p>
+      <h2>Dokumentacja i źródła</h2>
+      <div class="resource-list">
+        <a href="../docs/ukos/bash.md">
+          <span>
+            <strong>Oryginalna ściąga Markdown</strong>
+            <small>docs/ukos/bash.md — plik źródłowy, jeśli znajduje się w repozytorium</small>
+          </span>
+          <b>↗</b>
+        </a>
+        <a href="https://www.gnu.org/software/bash/manual/">
+          <span>
+            <strong>GNU Bash Reference Manual</strong>
+            <small>Pełna dokumentacja powłoki Bash</small>
+          </span>
+          <b>↗</b>
+        </a>
+        <a href="https://www.gnu.org/software/coreutils/manual/">
+          <span>
+            <strong>GNU Coreutils</strong>
+            <small>Dokumentacja podstawowych narzędzi systemowych</small>
+          </span>
+          <b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="../index.html">
+      STUDENT
+      <span>/</span>
+      IT
+    </a>
+    <p>Materiały edukacyjne · HTML + CSS · GitHub Pages</p>
+    <a href="#main">↑ Wróć na górę</a>
+  </footer>
+</body>
+</html>

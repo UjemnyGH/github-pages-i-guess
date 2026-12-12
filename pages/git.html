@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Praktyczna ściąga z systemu kontroli wersji Git i współpracy przez GitHub.">
+    <title>Git &amp; GitHub | Student IT Knowledge Base</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+
+    <header class="site-header">
+        <div class="topbar">
+            <a class="brand" href="../index.html">STUDENT<span>/</span>IT</a>
+            <span class="topbar-label">KNOWLEDGE BASE · 2026</span>
+        </div>
+
+        <div class="hero">
+            <p class="eyebrow">ŚCIĄGA TECHNICZNA / STUDENT IT</p>
+            <h1>Git &amp; GitHub</h1>
+            <p class="lead">Praktyczna ściąga z systemu kontroli wersji Git i współpracy przez GitHub.</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Nawigacja główna">
+            <a href="../index.html">Start</a>
+            <a href="bash.html">Bash</a>
+            <a href="git.html">Git</a>
+            <a href="dotnet-cli.html">.NET CLI</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="section">
+            <p class="eyebrow">01 / MODEL</p>
+            <h2>Repozytorium, commit i working tree</h2>
+
+            <p class="section-intro">
+                Git jest rozproszonym systemem kontroli wersji. Każdy klon repozytorium zawiera historię projektu, a commit zapisuje migawkę zmian.
+            </p>
+
+            <div class="concept-grid">
+                <article class="concept">
+                    <b>Working tree</b>
+                    <p>Pliki, nad którymi aktualnie pracujesz.</p>
+                </article>
+
+                <article class="concept">
+                    <b>Staging area</b>
+                    <p>Zmiany wybrane do następnego commita.</p>
+                </article>
+
+                <article class="concept">
+                    <b>Repository</b>
+                    <p>Historia commitów przechowywana przez Git.</p>
+                </article>
+
+                <article class="concept">
+                    <b>Remote</b>
+                    <p>Zdalne repozytorium, np. na GitHubie.</p>
+                </article>
+            </div>
+
+            <pre><code>Working tree  -- git add --&gt;  Staging area
+Staging area  -- git commit --&gt;  Local repository
+Local repo    -- git push --&gt;  Remote repository</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">02 / START</p>
+            <h2>Tworzenie i pobieranie repozytorium</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git init</code></td>
+                            <td><code>git init</code></td>
+                            <td>Inicjalizuje repozytorium w bieżącym katalogu.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git clone</code></td>
+                            <td><code>git clone URL</code></td>
+                            <td>Klonuje zdalne repozytorium wraz z historią.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git remote</code></td>
+                            <td><code>git remote -v</code></td>
+                            <td>Wyświetla skonfigurowane zdalne repozytoria.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git remote add</code></td>
+                            <td><code>git remote add origin URL</code></td>
+                            <td>Dodaje zdalne repozytorium pod nazwą origin.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git status</code></td>
+                            <td><code>git status</code></td>
+                            <td>Pokazuje stan plików i staging area.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git log</code></td>
+                            <td><code>git log --oneline --graph</code></td>
+                            <td>Wyświetla historię commitów.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">03 / ZAPIS ZMIAN</p>
+            <h2>Dodawanie i commitowanie</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git add</code></td>
+                            <td><code>git add main.c</code></td>
+                            <td>Dodaje wskazany plik do staging area.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git add -A</code></td>
+                            <td><code>git add -A</code></td>
+                            <td>Dodaje wszystkie zmiany w repozytorium.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git diff</code></td>
+                            <td><code>git diff</code></td>
+                            <td>Pokazuje niezastage'owane zmiany.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git diff --staged</code></td>
+                            <td><code>git diff --staged</code></td>
+                            <td>Pokazuje zmiany przygotowane do commita.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git commit</code></td>
+                            <td><code>git commit -m "fix: correct parser"</code></td>
+                            <td>Zapisuje staging area jako nowy commit.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git show</code></td>
+                            <td><code>git show HEAD</code></td>
+                            <td>Pokazuje szczegóły wskazanego obiektu, domyślnie ostatniego commita.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout">
+                <strong>Dobra wiadomość commita:</strong>
+                krótko opisz, co zmiana robi. Przykładowe prefiksy:
+                <code>feat:</code> nowa funkcja,
+                <code>fix:</code> poprawka błędu,
+                <code>docs:</code> dokumentacja,
+                <code>refactor:</code> refaktoryzacja,
+                <code>test:</code> testy.
+            </div>
+
+            <pre><code>git status
+git diff
+git add src/main.c
+git diff --staged
+git commit -m "feat: add input parser"</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">04 / BRANCHE</p>
+            <h2>Praca na osobnych gałęziach</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git branch</code></td>
+                            <td><code>git branch</code></td>
+                            <td>Wyświetla lokalne branche.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git switch</code></td>
+                            <td><code>git switch main</code></td>
+                            <td>Przełącza na istniejący branch.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git switch -c</code></td>
+                            <td><code>git switch -c feature/login</code></td>
+                            <td>Tworzy i od razu przełącza na nowy branch.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git branch -d</code></td>
+                            <td><code>git branch -d feature/login</code></td>
+                            <td>Usuwa lokalny branch, jeśli został scalony.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git merge</code></td>
+                            <td><code>git merge feature/login</code></td>
+                            <td>Scala wskazany branch do bieżącego.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git rebase</code></td>
+                            <td><code>git rebase main</code></td>
+                            <td>Przenosi commity bieżącego brancha na nową bazę.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>git switch main
+git pull --ff-only origin main
+git switch -c feature/add-search
+
+# Edytuj pliki, a następnie:
+git add .
+git commit -m "feat: add search"
+git push -u origin feature/add-search</code></pre>
+
+            <p>
+                Twórz branch dla konkretnego zadania. Nazwa powinna opisywać cel, np.
+                <code>feature/add-search</code>,
+                <code>fix/parser-crash</code> albo
+                <code>docs/update-readme</code>.
+            </p>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">05 / SYNCHRONIZACJA</p>
+            <h2>Współpraca ze zdalnym repozytorium</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git fetch</code></td>
+                            <td><code>git fetch origin</code></td>
+                            <td>Pobiera informacje i obiekty ze zdalnego repozytorium, nie zmieniając bieżącego brancha.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git pull</code></td>
+                            <td><code>git pull --ff-only origin main</code></td>
+                            <td>Pobiera zmiany i integruje je z bieżącym branchem. <code>--ff-only</code> nie tworzy merge commita.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git push</code></td>
+                            <td><code>git push origin main</code></td>
+                            <td>Wysyła lokalne commity do zdalnego repozytorium.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git push -u</code></td>
+                            <td><code>git push -u origin feature/x</code></td>
+                            <td>Wysyła branch i ustawia jego upstream.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git remote -v</code></td>
+                            <td><code>git remote -v</code></td>
+                            <td>Pomaga sprawdzić, dokąd wysyłasz i skąd pobierasz zmiany.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout">
+                <strong>Fetch a pull:</strong>
+                <code>fetch</code> pobiera informacje o zmianach.
+                <code>pull</code> wykonuje fetch, a następnie integruje zmiany z aktualnym branchem.
+                Przed pull sprawdź <code>git status</code>.
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">06 / GITHUB</p>
+            <h2>Pull Request — przegląd i integracja</h2>
+
+            <ol class="workflow">
+                <li>
+                    <strong>Utwórz branch</strong>
+                    <span>Nie pracuj bezpośrednio na main. Utwórz branch dla zadania.</span>
+                </li>
+                <li>
+                    <strong>Wprowadź zmianę</strong>
+                    <span>Wykonaj małe, logiczne commity i sprawdź ich zawartość.</span>
+                </li>
+                <li>
+                    <strong>Wyślij branch</strong>
+                    <span>Użyj <code>git push -u origin nazwa-brancha</code>.</span>
+                </li>
+                <li>
+                    <strong>Otwórz Pull Request</strong>
+                    <span>Na GitHubie wybierz bazę <code>main</code> i branch źródłowy. Opisz cel i zakres zmian.</span>
+                </li>
+                <li>
+                    <strong>Code review</strong>
+                    <span>Recenzent sprawdza diff, zadaje pytania i zgłasza poprawki.</span>
+                </li>
+                <li>
+                    <strong>Popraw i scal</strong>
+                    <span>Dopchnij kolejne commity do tego samego brancha. Po akceptacji wykonaj merge.</span>
+                </li>
+                <li>
+                    <strong>Zaktualizuj lokalny main</strong>
+                    <span>Przełącz się na main i pobierz scalone zmiany.</span>
+                </li>
+            </ol>
+
+            <pre><code>git switch main
+git pull --ff-only origin main
+git branch -d feature/add-search</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">07 / KONFLIKTY</p>
+            <h2>Rozwiązywanie konfliktu merge</h2>
+
+            <p>
+                Konflikt pojawia się, gdy Git nie może automatycznie połączyć zmian, np. gdy dwie gałęzie zmodyfikowały te same linie.
+            </p>
+
+            <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Wersja z bieżącego brancha
+=======
+Wersja z drugiego brancha
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/change</code></pre>
+
+            <ol>
+                <li>Otwórz plik wskazany przez <code>git status</code>.</li>
+                <li>Porównaj obie wersje i zdecyduj, jaka treść powinna pozostać.</li>
+                <li>Usuń znaczniki konfliktu i upewnij się, że plik ma poprawną zawartość.</li>
+                <li>Dodaj rozwiązany plik przez <code>git add nazwa-pliku</code>.</li>
+                <li>Kontynuuj operację: przy merge wykonaj commit, przy rebase użyj <code>git rebase --continue</code>.</li>
+            </ol>
+
+            <div class="warning">
+                <strong>Nie panikuj i nie kasuj w ciemno.</strong>
+                <p>
+                    Przed rozwiązaniem konfliktu przeczytaj obie wersje. Jeśli nie rozumiesz, skąd pochodzi zmiana, skonsultuj ją z autorem.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">08 / COFANIE ZMIAN</p>
+            <h2>Reset, restore i revert</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git restore</code></td>
+                            <td><code>git restore file.c</code></td>
+                            <td>Odrzuca niezastage'owane zmiany w pliku.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git restore --staged</code></td>
+                            <td><code>git restore --staged file.c</code></td>
+                            <td>Usuwa plik ze staging area, zachowując zmiany w working tree.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git revert</code></td>
+                            <td><code>git revert HEAD</code></td>
+                            <td>Tworzy nowy commit odwracający zmiany wskazanego commita.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git reset --soft</code></td>
+                            <td><code>git reset --soft HEAD~1</code></td>
+                            <td>Cofa wskaźnik HEAD, pozostawiając zmiany w staging area.</td>
+                        </tr>
+                        <tr>
+                            <td><code>git reset --hard</code></td>
+                            <td><code>git reset --hard HEAD</code></td>
+                            <td>Odrzuca lokalne zmiany i ustawia working tree zgodnie z HEAD.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning">
+                <strong>Uwaga na reset --hard i force push</strong>
+                <p>
+                    Mogą bezpowrotnie usunąć lokalne zmiany lub nadpisać historię współdzielonego brancha. Nie używaj ich bez zrozumienia konsekwencji.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">DALEJ</p>
+            <h2>Dokumentacja i źródła</h2>
+
+            <div class="resource-list">
+                <a href="../docs/warp/git.md">
+                    <span>
+                        <strong>Oryginalna ściąga Markdown</strong>
+                        <small>docs/warp/git.md — plik źródłowy, jeśli znajduje się w repozytorium</small>
+                    </span>
+                    <b>↗</b>
+                </a>
+
+                <a href="https://git-scm.com/docs">
+                    <span>
+                        <strong>Git Reference</strong>
+                        <small>Pełna dokumentacja poleceń Git</small>
+                    </span>
+                    <b>↗</b>
+                </a>
+
+                <a href="https://docs.github.com/en">
+                    <span>
+                        <strong>GitHub Docs</strong>
+                        <small>Repozytoria, Pull Requesty i code review</small>
+                    </span>
+                    <b>↗</b>
+                </a>
+
+                <a href="https://learngitbranching.js.org/">
+                    <span>
+                        <strong>Learn Git Branching</strong>
+                        <small>Interaktywne ćwiczenia z historii i branchy</small>
+                    </span>
+                    <b>↗</b>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="../index.html">STUDENT<span>/</span>IT</a>
+        <p>Materiały edukacyjne · HTML + CSS · GitHub Pages</p>
+        <a href="#main">↑ Wróć na górę</a>
+    </footer>
+</body>
+</html>

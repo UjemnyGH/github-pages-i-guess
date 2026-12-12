@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Praktyczna ściąga z narzędzi .NET CLI: tworzenie projektów, budowanie, testowanie i publikowanie.">
+    <title>.NET CLI | Student IT Knowledge Base</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+
+    <header class="site-header">
+        <div class="topbar">
+            <a class="brand" href="../index.html">
+                STUDENT<span>/</span>IT
+            </a>
+
+            <span class="topbar-label">
+                KNOWLEDGE BASE · 2026
+            </span>
+        </div>
+
+        <div class="hero">
+            <p class="eyebrow">ŚCIĄGA TECHNICZNA / STUDENT IT</p>
+
+            <h1>.NET CLI</h1>
+
+            <p class="lead">
+                Praktyczna ściąga z narzędzi .NET CLI: tworzenie projektów,
+                budowanie, testowanie i publikowanie.
+            </p>
+        </div>
+
+        <nav class="site-nav" aria-label="Nawigacja główna">
+            <a href="../index.html">Start</a>
+            <a href="bash.html">Bash</a>
+            <a href="git.html">Git</a>
+            <a href="dotnet-cli.html">.NET CLI</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="section">
+            <p class="eyebrow">01 / WPROWADZENIE</p>
+
+            <h2>Czym jest .NET CLI?</h2>
+
+            <p class="section-intro">
+                .NET CLI (Command-Line Interface) to zestaw poleceń
+                <code>dotnet</code>, które pozwalają tworzyć, budować,
+                uruchamiać, testować i publikować aplikacje .NET bez
+                konieczności korzystania z graficznego IDE.
+            </p>
+
+            <div class="callout">
+                <strong>SDK a Runtime:</strong>
+                SDK zawiera narzędzia do tworzenia i kompilowania aplikacji.
+                Runtime pozwala uruchamiać aplikacje. Do programowania
+                instaluj SDK.
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">02 / INSTALACJA I ŚRODOWISKO</p>
+
+            <h2>Sprawdź zainstalowane narzędzia</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>dotnet --version</code></td>
+                            <td>Wyświetla wersję używanego SDK.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet --info</code></td>
+                            <td>
+                                Pokazuje szczegółowe informacje o środowisku
+                                .NET i systemie.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet --list-sdks</code></td>
+                            <td>Wyświetla zainstalowane SDK.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet --list-runtimes</code></td>
+                            <td>Wyświetla zainstalowane runtime'y.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet --help</code></td>
+                            <td>Pokazuje pomoc głównego polecenia.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet new list</code></td>
+                            <td>Wyświetla dostępne szablony projektów.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>dotnet --version
+dotnet --info
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet new list</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">03 / TWORZENIE PROJEKTU</p>
+
+            <h2>Szablony i nowy projekt</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>dotnet new list</code></td>
+                            <td><code>dotnet new list</code></td>
+                            <td>Lista dostępnych szablonów.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet new console</code></td>
+                            <td><code>dotnet new console -n HelloApp</code></td>
+                            <td>Tworzy aplikację konsolową o nazwie HelloApp.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet new classlib</code></td>
+                            <td><code>dotnet new classlib -n MyLibrary</code></td>
+                            <td>Tworzy bibliotekę klas.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet new web</code></td>
+                            <td><code>dotnet new web -n WebApp</code></td>
+                            <td>Tworzy minimalną aplikację ASP.NET Core.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet new xunit</code></td>
+                            <td><code>dotnet new xunit -n MyTests</code></td>
+                            <td>Tworzy projekt testów xUnit.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>-o</code></td>
+                            <td><code>dotnet new console -o App</code></td>
+                            <td>Wskazuje katalog wyjściowy.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>-n</code></td>
+                            <td><code>dotnet new console -n App</code></td>
+                            <td>Ustawia nazwę projektu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code># Utwórz katalog i projekt konsolowy
+mkdir HelloApp
+cd HelloApp
+dotnet new console
+
+# Zbuduj i uruchom
+dotnet run</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">04 / CYKL BUDOWANIA</p>
+
+            <h2>Restore, build, run i clean</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>dotnet restore</code></td>
+                            <td>
+                                Odtwarza zależności projektu na podstawie
+                                pliku projektu i plików blokady.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet build</code></td>
+                            <td>
+                                Kompiluje projekt. Domyślnie wykonuje również
+                                restore, jeśli jest potrzebny.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet run</code></td>
+                            <td>Buduje (jeśli potrzeba) i uruchamia aplikację.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet clean</code></td>
+                            <td>Usuwa wyniki wcześniejszego budowania.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet test</code></td>
+                            <td>Uruchamia testy projektu.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet watch</code></td>
+                            <td>
+                                Obserwuje pliki i ponawia wskazane polecenie
+                                po zmianach.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet publish</code></td>
+                            <td>Przygotowuje aplikację do wdrożenia.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>dotnet restore
+dotnet build
+dotnet test
+dotnet run
+dotnet clean</code></pre>
+
+            <p>
+                Najczęściej wystarczy <code>dotnet run</code> podczas pracy
+                nad prostą aplikacją. W większym projekcie jawne
+                <code>restore</code>, <code>build</code> i <code>test</code>
+                pomagają rozdzielić etapy diagnostyki.
+            </p>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">05 / ZALEŻNOŚCI</p>
+
+            <h2>Pakiety NuGet i referencje</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Polecenie</th>
+                            <th>Przykład</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>dotnet add package</code></td>
+                            <td><code>dotnet add package Newtonsoft.Json</code></td>
+                            <td>Dodaje pakiet NuGet do projektu.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet remove package</code></td>
+                            <td><code>dotnet remove package Newtonsoft.Json</code></td>
+                            <td>Usuwa zależność pakietową.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet list package</code></td>
+                            <td><code>dotnet list package</code></td>
+                            <td>Wyświetla pakiety projektu.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet add reference</code></td>
+                            <td><code>dotnet add reference ../Core/Core.csproj</code></td>
+                            <td>Dodaje referencję do innego projektu.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>dotnet remove reference</code></td>
+                            <td><code>dotnet remove reference ../Core/Core.csproj</code></td>
+                            <td>Usuwa referencję do projektu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code># Dodaj zależność
+dotnet add package Newtonsoft.Json
+
+# Przywróć pakiety i zbuduj projekt
+dotnet restore
+dotnet build</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">06 / URUCHAMIANIE I KONFIGURACJA</p>
+
+            <h2>Argumenty i konfiguracje</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Opcja</th>
+                            <th>Przykład</th>
+                            <th>Znaczenie</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>--configuration</code></td>
+                            <td><code>dotnet build -c Release</code></td>
+                            <td>
+                                Wybiera konfigurację, np. Debug lub Release.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>--framework</code></td>
+                            <td><code>dotnet build -f net8.0</code></td>
+                            <td>
+                                Wybiera framework docelowy, jeśli projekt
+                                go obsługuje.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>--verbosity</code></td>
+                            <td><code>dotnet build -v minimal</code></td>
+                            <td>Ustawia szczegółowość komunikatów.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>--no-restore</code></td>
+                            <td><code>dotnet build --no-restore</code></td>
+                            <td>Pomija automatyczne odtwarzanie pakietów.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>--no-build</code></td>
+                            <td><code>dotnet run --no-build</code></td>
+                            <td>Uruchamia bez ponownego budowania.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>--project</code></td>
+                            <td><code>dotnet run --project src/App</code></td>
+                            <td>Wskazuje projekt, który ma zostać uruchomiony.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code># Budowanie zoptymalizowanej wersji
+dotnet build --configuration Release
+
+# Uruchom konkretny projekt
+dotnet run --project src/HelloApp/HelloApp.csproj
+
+# Przekazanie argumentów aplikacji po --
+dotnet run -- Alice --verbose</code></pre>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">07 / PUBLIKOWANIE</p>
+
+            <h2>Przygotowanie aplikacji do wdrożenia</h2>
+
+            <p>
+                <code>dotnet publish</code> przygotowuje pliki aplikacji
+                do wdrożenia. Wynik trafia domyślnie do katalogu pod
+                <code>bin/Release</code> lub <code>bin/Debug</code>,
+                zależnie od konfiguracji.
+            </p>
+
+            <pre><code># Publikacja w trybie Release
+dotnet publish -c Release
+
+# Publikacja dla konkretnego runtime
+dotnet publish -c Release -r linux-x64
+
+# Publikacja samowystarczalna (z runtime)
+dotnet publish -c Release -r linux-x64 --self-contained true</code></pre>
+
+            <div class="callout">
+                <strong>Framework-dependent vs self-contained:</strong>
+                aplikacja framework-dependent wymaga odpowiedniego runtime
+                na komputerze docelowym. Wariant self-contained dołącza
+                runtime dla wskazanego RID, przez co wynik jest większy.
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">08 / PLIK PROJEKTU</p>
+
+            <h2>Co znajduje się w .csproj?</h2>
+
+            <p>
+                Plik projektu XML opisuje SDK, framework docelowy,
+                ustawienia kompilacji i zależności.
+            </p>
+
+            <pre><code>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+    &lt;PropertyGroup&gt;
+        &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+        &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+        &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+        &lt;Nullable&gt;enable&lt;/Nullable&gt;
+    &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</code></pre>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Znaczenie</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>OutputType</code></td>
+                            <td>Typ wyjścia, np. Exe lub Library.</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>TargetFramework</code></td>
+                            <td>
+                                Docelowa wersja .NET, np. net8.0 lub net9.0.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>ImplicitUsings</code></td>
+                            <td>
+                                Włącza zestaw domyślnych using directives.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><code>Nullable</code></td>
+                            <td>
+                                Włącza analizę typów nullable reference types.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <p class="eyebrow">DALEJ</p>
+
+            <h2>Dokumentacja i źródła</h2>
+
+            <div class="resource-list">
+                <a href="../docs/prg1/dotnet-cli.md">
+                    <span>
+                        <strong>Oryginalna ściąga Markdown</strong>
+                        <small>
+                            docs/prg1/dotnet-cli.md — plik źródłowy,
+                            jeśli znajduje się w repozytorium
+                        </small>
+                    </span>
+
+                    <b>↗</b>
+                </a>
+
+                <a href="https://learn.microsoft.com/dotnet/core/tools/">
+                    <span>
+                        <strong>.NET CLI overview</strong>
+                        <small>
+                            Oficjalny przewodnik po narzędziach CLI
+                        </small>
+                    </span>
+
+                    <b>↗</b>
+                </a>
+
+                <a href="https://learn.microsoft.com/dotnet/core/tools/dotnet">
+                    <span>
+                        <strong>dotnet command</strong>
+                        <small>
+                            Dokumentacja głównego polecenia
+                        </small>
+                    </span>
+
+                    <b>↗</b>
+                </a>
+
+                <a href="https://learn.microsoft.com/nuget/">
+                    <span>
+                        <strong>NuGet documentation</strong>
+                        <small>
+                            Pakiety i zarządzanie zależnościami
+                        </small>
+                    </span>
+
+                    <b>↗</b>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="../index.html">
+            STUDENT<span>/</span>IT
+        </a>
+
+        <p>Materiały edukacyjne · HTML + CSS · GitHub Pages</p>
+
+        <a href="#main">↑ Wróć na górę</a>
+    </footer>
+</body>
+</html>
