@@ -12,3 +12,5 @@ github-pages-i-guess/
     ├── git.html
     └── dotnet-cli.html
 ```
+
+[page](https://ujemnygh.github.io/github-pages-i-guess/)
